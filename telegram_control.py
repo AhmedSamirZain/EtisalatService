@@ -378,10 +378,24 @@ class TelegramControlBot:
             polling = True
             runner.add_log("Telegram polling بدأ بنجاح.")
             try:
+                try:
+                    _users_n = len(self._authorized_user_ids())
+                except Exception:
+                    _users_n = 0
                 await application.bot.send_message(
                     chat_id=admin_id,
-                    text="✅ بوت اتصالات شغّال الآن ويستقبل الأوامر.\nاستخدم زر لوحة الإدارة أو أرسل /admin لإدارة المستخدمين.",
+                    text=(
+                        "✅ *بوت اتصالات شغّال الآن*\n"
+                        f"{'━' * 25}\n"
+                        f"⏰ الوقت: {datetime.now().strftime('%H:%M:%S')}\n"
+                        f"📅 التاريخ: {datetime.now().strftime('%d/%m/%Y')}\n\n"
+                        "📊 *إحصائيات سريعة:*\n"
+                        f"• المستخدمون المصرّح لهم: {_users_n}\n"
+                        f"• المسؤول: {admin_id}\n\n"
+                        "استخدم زر لوحة الإدارة أو أرسل /admin لإدارة المستخدمين."
+                    ),
                     reply_markup=self._main_keyboard(is_admin=True),
+                    parse_mode="Markdown",
                 )
             except Exception:
                 runner.add_log(
